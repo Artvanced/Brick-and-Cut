@@ -51,3 +51,15 @@ Offene Punkte der Spezifikation wurden jeweils mit der einfacheren Lösung entsc
 | Koordinaten | Lokal 1…n je Platte; Kopfzeile nennt den globalen Noppenbereich. Dicke Linie alle 8 Noppen. | Beim Bauen zählt man innerhalb der Platte; die 8er-Linien erleichtern das Abzählen. |
 | Kontrast der Kürzel | Schwarz oder Weiß, je nachdem welches den höheren WCAG-Kontrast zur Zellfarbe hat. | Lesbar auf hellen und dunklen Farben. |
 | PDF-Test | `PdfDocument` hat in Robolectric kein natives Backend. Die Seiten werden deshalb als Zeichenfunktionen erzeugt; der Test rendert dieselben Funktionen in Bitmaps. | Prüft Seitenzahl und Layout ohne Gerät. |
+
+## Cutliner
+
+| Thema | Entscheidung | Begründung |
+|---|---|---|
+| Vordergrund | Standard: dunkle Bildteile sind Vordergrund (Motiv auf hellem Grund). „Invertieren“ dreht das um. | Häufigster Fall bei Fotos von Zeichnungen, Logos, Scherenschnitten. |
+| Vorglättung | Regler 0–7: Median-Filter (Kern 2k+1) plus leichter 3×3-Gauß; Otsu-Startwert wird nach der Glättung bestimmt. | Median entfernt Körnung und erhält Kanten, der Gauß glättet die Treppenstufen. |
+| Konturen | `findContours(RETR_TREE, CHAIN_APPROX_NONE)`; Löcher bleiben als eigene Konturen erhalten. Koordinaten +0,5 px (OpenCV liefert Pixelmitten). Fällt eine Kontur unter die Mindestfläche, fallen ihre Löcher mit weg. Obergrenze 4000 Konturen (die größten). | Löcher sind beim Schneiden essenziell; die Obergrenze hält die Oberfläche bei verrauschten Bildern bedienbar. |
+| Vereinfachung | Normalmodus: `approxPolyDP` mit Epsilon (0,5–12 px). | Vorgabe. |
+| Linien & Bögen | Eigene RDP-Variante liefert Knickpunkte; ab jedem Knickpunkt wird gierig über folgende Knickpunkte erweitert, solange alle dichten Konturpunkte innerhalb von Epsilon auf einem Kreis (Kåsa-Fit) liegen, der Winkel monoton läuft und der Bogen 10°–300° überstreicht. Ganze Kreise werden zu zwei Halbbögen. Bogenendpunkte bleiben auf der Kontur, der Radius ist der gefittete. | Robust, deterministisch und ohne Zusatzbibliothek; die Endpunkte liegen innerhalb Epsilon auf dem Kreis, SVG-Programme zeichnen daher denselben Bogen. Die App rechnet Bögen nach der SVG-Formel (F.6.5) um, damit Vorschau und Datei identisch sind. |
+| Mindestgröße | Logarithmischer Regler von 10⁻⁶ bis 10⁻² der Bildfläche. | Ein Regler deckt Staubkörner bis große Flecken ab, unabhängig von der Bildgröße. |
+| Gleichzeitigkeit | Konturberechnung läuft unter einem Mutex, weil der Extraktor native OpenCV-Mats hält; `collectLatest` bricht veraltete Läufe an Kontrollpunkten ab. | Keine Abstürze durch gleichzeitig freigegebene Mats. |
