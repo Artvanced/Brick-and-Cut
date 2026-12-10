@@ -165,3 +165,44 @@ fun GlassDisclosure(
         }
     }
 }
+
+/**
+ * Full-width glass panel that springs up from the bottom over the content (palette, parts list,
+ * export). Lives in the layout so the backdrop stays blurred.
+ */
+@Composable
+fun GlassOverlayPanel(
+    visible: Boolean,
+    title: String,
+    onClose: () -> Unit,
+    modifier: Modifier = Modifier,
+    subtitle: String? = null,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    androidx.activity.compose.BackHandler(enabled = visible, onBack = onClose)
+    AnimatedVisibility(
+        visible = visible,
+        modifier = modifier,
+        enter = androidx.compose.animation.slideInVertically(spring(0.8f, Spring.StiffnessMediumLow)) { it } + fadeIn(),
+        exit = androidx.compose.animation.slideOutVertically(spring(1f, Spring.StiffnessMedium)) { it } + fadeOut(),
+    ) {
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .glass(GlassShapeLarge, elevation = 30.dp, tintBoost = 0.12f)
+                .padding(start = 20.dp, end = 12.dp, top = 14.dp, bottom = 16.dp),
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(title, style = GlassTheme.typography.headline, color = GlassTheme.colors.content)
+                    if (subtitle != null) {
+                        Text(subtitle, style = GlassTheme.typography.caption, color = GlassTheme.colors.contentSecondary)
+                    }
+                }
+                GlassIconButton(GlassIcons.Close, title, onClose, style = GlassButtonStyle.Plain, size = 38.dp)
+            }
+            Spacer(Modifier.size(10.dp))
+            Column(Modifier.padding(end = 8.dp), content = content)
+        }
+    }
+}

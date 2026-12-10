@@ -32,7 +32,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
-enum class GlassButtonStyle { Glass, Accent, Danger, Plain }
+/** Glass = own glass surface, Plain = subtle fill, Ghost = no surface (inside a glass toolbar). */
+enum class GlassButtonStyle { Glass, Accent, Danger, Plain, Ghost }
 
 /** Spring-scaled press feedback shared by all glass controls. */
 @Composable
@@ -56,12 +57,13 @@ private fun Modifier.buttonSurface(style: GlassButtonStyle, shape: androidx.comp
         GlassButtonStyle.Danger -> this.clip(shape).background(colors.danger)
             .border(1.dp, Color.White.copy(alpha = 0.25f), shape)
         GlassButtonStyle.Plain -> this.clip(shape).background(colors.glassFill)
+        GlassButtonStyle.Ghost -> this.clip(shape)
     }
 }
 
 @Composable
 private fun contentColorFor(style: GlassButtonStyle): Color = when (style) {
-    GlassButtonStyle.Glass, GlassButtonStyle.Plain -> GlassTheme.colors.content
+    GlassButtonStyle.Glass, GlassButtonStyle.Plain, GlassButtonStyle.Ghost -> GlassTheme.colors.content
     GlassButtonStyle.Accent -> GlassTheme.colors.onAccent
     GlassButtonStyle.Danger -> Color.White
 }
