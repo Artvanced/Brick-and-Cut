@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- BrickLine Cutliner: 6 Konturen, Maßstab 0.2 mm/px -->
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="240mm" height="180mm" viewBox="0 0 240 180">
+  <g id="contours" fill="none" stroke="#000000" stroke-width="0.1" stroke-linejoin="round" stroke-linecap="round">
+    <path id="c0" fill="none" d="M106 66 A40 40 0 0 1 26 66 A40 40 0 0 1 106 66 Z"/>
+    <path id="c1" fill="none" d="M89 66 A23 23 0 0 1 43 66 A23 23 0 0 1 89 66 Z"/>
+    <path id="c2" fill="none" d="M128 30 L214 30 L214 86 L128 86 Z"/>
+    <path id="c3" fill="none" d="M188 58 A17 17 0 0 1 154 58 A17 17 0 0 1 188 58 Z"/>
+    <path id="c4" fill="none" d="M22 164 L66 118 L110 164 Z"/>
+    <path id="c5" fill="none" d="M172 103 L180.817 125.865 L205.287 127.184 L186.266 142.635 L192.572 166.316 L172 153 L151.428 166.316 L157.734 142.635 L138.713 127.184 L163.183 125.865 Z"/>
+  </g>
+</svg>

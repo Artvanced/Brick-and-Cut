@@ -139,11 +139,13 @@ fun CutlinerScreen(vm: CutlinerViewModel, onImmersiveChange: (Boolean) -> Unit) 
                             tool = state.tool,
                             zoom = zoom,
                             onTap = { v ->
+                                sheetExpanded = false
                                 val f = fit(img) ?: return@cutlinerGestures
                                 val changed = vm.tapAt(f.toImage(v).toVec2(), fingerTolerancePx / f.scale)
                                 if (changed) haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
                             },
                             onLasso = { pts ->
+                                sheetExpanded = false
                                 val f = fit(img) ?: return@cutlinerGestures
                                 vm.updateLasso(pts.map { f.toImage(it).toVec2() })
                             },
@@ -218,9 +220,9 @@ fun CutlinerScreen(vm: CutlinerViewModel, onImmersiveChange: (Boolean) -> Unit) 
                 onDeselect = vm::clearSelection,
                 onExport = { exportOpen = true },
                 modifier = Modifier
-                    .align(Alignment.CenterEnd)
+                    .align(Alignment.TopEnd)
                     .safeDrawingPadding()
-                    .padding(end = 12.dp, bottom = 120.dp),
+                    .padding(end = 16.dp, top = 68.dp),
             )
 
             // ---- Tool hint / selection pill ----
@@ -234,7 +236,7 @@ fun CutlinerScreen(vm: CutlinerViewModel, onImmersiveChange: (Boolean) -> Unit) 
             AnimatedVisibility(
                 hint != null && !state.computing,
                 enter = fadeIn(), exit = fadeOut(),
-                modifier = Modifier.align(Alignment.TopCenter).safeDrawingPadding().padding(top = 68.dp, start = 16.dp, end = 16.dp),
+                modifier = Modifier.align(Alignment.TopCenter).safeDrawingPadding().padding(top = 68.dp, start = 16.dp, end = 80.dp),
             ) {
                 Text(
                     hint.orEmpty(),

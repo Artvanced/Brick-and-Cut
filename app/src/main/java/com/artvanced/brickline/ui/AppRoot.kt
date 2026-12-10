@@ -46,8 +46,8 @@ val TabBarClearance = 84.dp
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun AppRoot(container: AppContainer) {
-    var tab by rememberSaveable { mutableIntStateOf(0) }
+fun AppRoot(container: AppContainer, initialTab: Int = 0) {
+    var tab by rememberSaveable { mutableIntStateOf(initialTab.coerceIn(0, 1)) }
     var immersive by remember { mutableStateOf(false) }
     val hazeState = rememberHazeState()
     val brickVm: BrickifierViewModel = viewModel(factory = BrickifierViewModel.factory(container))

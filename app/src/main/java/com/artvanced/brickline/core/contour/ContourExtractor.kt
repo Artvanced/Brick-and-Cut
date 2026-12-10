@@ -40,7 +40,15 @@ class CutResult(
  *
  * Not thread-safe; use from one coroutine at a time. Call [release] when done.
  */
-class ContourExtractor {
+/** Turns a photo into contours. The production implementation is [ContourExtractor] (OpenCV). */
+interface ContourEngine {
+    /** Loads native code if needed; false if image processing is unavailable. */
+    fun prepare(): Boolean
+    fun run(bitmap: Bitmap, p: CutParams, checkCancelled: () -> Unit = {}): CutResult
+    fun release()
+}
+
+class ContourExtractor : ContourEngine {
 
     companion object {
         const val MAX_CONTOURS = 4000
@@ -88,7 +96,9 @@ class ContourExtractor {
         }
     }
 
-    fun run(bitmap: Bitmap, p: CutParams, checkCancelled: () -> Unit = {}): CutResult {
+    override fun prepare(): Boolean = ensureOpenCv()
+
+    override fun run(bitmap: Bitmap, p: CutParams, checkCancelled: () -> Unit): CutResult {
         prepare(bitmap, p.smoothing)
         val src = smoothed!!
         val t = p.threshold ?: otsu
@@ -158,7 +168,7 @@ class ContourExtractor {
         return CutResult(otsu, t, mono, out, truncated)
     }
 
-    fun release() {
+    override fun release() {
         gray?.release(); gray = null
         smoothed?.release(); smoothed = null
         source = null

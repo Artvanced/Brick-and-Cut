@@ -64,8 +64,12 @@ android {
         unitTests.isReturnDefaultValues = true
         unitTests.isIncludeAndroidResources = true
         unitTests.all { test ->
-            System.getProperty("brickline.exportDir")?.let { test.systemProperty("brickline.exportDir", it) }
+            for (key in listOf("brickline.exportDir", "brickline.screenshotDir")) {
+                System.getProperty(key)?.let { test.systemProperty(key, it) }
+            }
             test.maxHeapSize = "2g"
+            // Screenshot mode: one JVM per test class (Compose keeps global state in Robolectric).
+            if (System.getProperty("brickline.screenshotDir") != null) test.forkEvery = 1
         }
     }
 

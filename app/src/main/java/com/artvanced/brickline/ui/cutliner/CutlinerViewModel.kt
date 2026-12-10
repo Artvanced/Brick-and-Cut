@@ -72,7 +72,7 @@ data class CutlinerUiState(
 @OptIn(FlowPreview::class)
 class CutlinerViewModel(private val container: AppContainer) : ViewModel() {
 
-    private val extractor = ContourExtractor()
+    private val extractor = container.contourEngineFactory()
     /** The extractor holds native Mats: never run two passes at once. */
     private val extractorLock = Mutex()
     private val image = MutableStateFlow<Bitmap?>(null)
@@ -101,7 +101,7 @@ class CutlinerViewModel(private val container: AppContainer) : ViewModel() {
                     _state.update { it.copy(computing = true) }
                     val result = runCatching {
                         withContext(Dispatchers.Default) {
-                            check(ContourExtractor.ensureOpenCv()) { "OpenCV" }
+                            check(extractor.prepare()) { "OpenCV" }
                             val ctx = coroutineContext
                             extractorLock.withLock { extractor.run(img, p) { ctx.ensureActive() } }
                         }
@@ -118,12 +118,17 @@ class CutlinerViewModel(private val container: AppContainer) : ViewModel() {
                                 contours = shown,
                                 selected = it.selected intersect ids,
                                 computing = false,
-                                message = if (r.contours.isEmpty()) UiMessage(R.string.cut_no_contours) else it.message,
+                                message = when {
+                                    r.contours.isEmpty() -> UiMessage(R.string.cut_no_contours)
+                                    r.truncated -> UiMessage(R.string.cut_truncated, listOf(ContourExtractor.MAX_CONTOURS))
+                                    else -> it.message
+                                },
                             )
                         }
                     }.onFailure { e ->
                         if (e is kotlinx.coroutines.CancellationException) throw e
-                        _state.update { it.copy(computing = false, message = UiMessage(R.string.cut_opencv_failed)) }
+                        val msg = if (e is OutOfMemoryError) R.string.error_out_of_memory else R.string.cut_opencv_failed
+                        _state.update { it.copy(computing = false, message = UiMessage(msg)) }
                     }
                 }
         }

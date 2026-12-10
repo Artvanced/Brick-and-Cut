@@ -28,6 +28,12 @@
     <string name="camera_permission_title">Kein Kamerazugriff</string>
     <string name="camera_permission_message">Erlaube den Kamerazugriff in den Systemeinstellungen oder wähle ein vorhandenes Foto.</string>
     <string name="error_camera">Foto konnte nicht aufgenommen werden.</string>
+    <string name="error_palette">Die Farbpalette konnte nicht geladen werden.</string>
+    <string name="error_mosaic">Das Mosaik konnte nicht berechnet werden. Versuche ein kleineres Raster.</string>
+    <string name="error_out_of_memory">Zu wenig Arbeitsspeicher für diese Aktion.</string>
+    <string name="brick_no_colors_title">Keine Farbe ausgewählt</string>
+    <string name="brick_no_colors_message">Wähle in der Palette mindestens eine Farbe aus.</string>
+    <string name="cut_truncated">Sehr viele Konturen – es werden nur die %1$d größten angezeigt. Erhöhe die Mindestgröße oder Glättung.</string>
     <string name="error_image_load">Das Bild konnte nicht geladen werden.</string>
     <string name="loading">Wird berechnet …</string>
 
@@ -107,7 +113,7 @@
     <string name="cut_sheet_title">Umrisse</string>
     <string name="cut_summary">%1$d Konturen</string>
     <string name="cut_view_original">Original</string>
-    <string name="cut_view_mono">Monochrom</string>
+    <string name="cut_view_mono">Mono</string>
     <string name="cut_view_contours">Konturen</string>
     <string name="cut_threshold">Schwellwert</string>
     <string name="cut_threshold_auto">Auto (Otsu)</string>

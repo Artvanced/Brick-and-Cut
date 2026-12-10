@@ -9,6 +9,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -64,16 +65,21 @@ fun ZoomableImage(
     modifier: Modifier = Modifier,
     state: ZoomState = remember { ZoomState() },
     filterQuality: FilterQuality = FilterQuality.Low,
+    onTap: () -> Unit = {},
 ) {
+    val tap by rememberUpdatedState(onTap)
     Canvas(
         modifier
             .pointerInput(Unit) {
                 detectTransformGestures { centroid, pan, zoom, _ -> state.transform(centroid, pan, zoom) }
             }
             .pointerInput(Unit) {
-                detectTapGestures(onDoubleTap = { p ->
-                    if (state.zoom > 1.01f) state.reset() else state.transform(p, Offset.Zero, 3f)
-                })
+                detectTapGestures(
+                    onTap = { tap() },
+                    onDoubleTap = { p ->
+                        if (state.zoom > 1.01f) state.reset() else state.transform(p, Offset.Zero, 3f)
+                    },
+                )
             },
     ) {
         val fit = ImageFit(Size(image.width.toFloat(), image.height.toFloat()), size, state.zoom, state.pan)

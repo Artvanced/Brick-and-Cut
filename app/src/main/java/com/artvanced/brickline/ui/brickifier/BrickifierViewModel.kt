@@ -94,7 +94,9 @@ class BrickifierViewModel(private val container: AppContainer) : ViewModel() {
 
     init {
         viewModelScope.launch(Dispatchers.Default) {
-            palette.value = container.paletteRepository.palette()
+            runCatching { container.paletteRepository.palette() }
+                .onSuccess { palette.value = it }
+                .onFailure { _state.update { it.copy(message = UiMessage(R.string.error_palette)) } }
         }
         // Palette-derived lists update immediately.
         viewModelScope.launch {
@@ -117,7 +119,7 @@ class BrickifierViewModel(private val container: AppContainer) : ViewModel() {
                         return@collectLatest
                     }
                     _state.update { it.copy(computing = true) }
-                    val result = withContext(Dispatchers.Default) {
+                    val result = runCatching { withContext(Dispatchers.Default) {
                         val bmp = src.bitmap
                         val region = CropRect.centeredWithAspect(
                             src.crop ?: CropRect.full(bmp.width, bmp.height),
@@ -133,8 +135,14 @@ class BrickifierViewModel(private val container: AppContainer) : ViewModel() {
                         )
                         val preview = MosaicRenderer.renderParts(mosaic, MosaicRenderer.cellSizeFor(mosaic, 2048, 2, 32))
                         mosaic to preview
+                    } }
+                    result.onSuccess { (mosaic, preview) ->
+                        _state.update { it.copy(mosaic = mosaic, preview = preview, computing = false) }
+                    }.onFailure { e ->
+                        if (e is kotlinx.coroutines.CancellationException) throw e
+                        val msg = if (e is OutOfMemoryError) R.string.error_out_of_memory else R.string.error_mosaic
+                        _state.update { it.copy(computing = false, message = UiMessage(msg)) }
                     }
-                    _state.update { it.copy(mosaic = result.first, preview = result.second, computing = false) }
                 }
         }
     }

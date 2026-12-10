@@ -75,3 +75,15 @@ Offene Punkte der Spezifikation wurden jeweils mit der einfacheren Lösung entsc
 | Maßstab | Werkzeug „Maßstab“: zwei Punkte antippen, dann Länge in mm eingeben (Komma oder Punkt). mm/px = Länge / Pixelabstand. Bleibt beim Zuschneiden erhalten (keine Neuskalierung), wird bei neuem Bild gelöscht. Mindestgröße wird bei gesetztem Maßstab in mm² angezeigt. | Einfachste genaue Methode; der Zuschnitt ändert die Pixelgröße nicht. |
 | SVG-Einheiten | Mit Maßstab: `width`/`height` in mm und `viewBox` in mm, eine Nutzereinheit = 1 mm, Koordinaten werden umgerechnet. Ohne Maßstab: Pixel ohne Einheit, Hinweis im Exportdialog. Strichstärke 0,1 mm bzw. 1 px, `fill="none"`. Zahlen mit max. 3 Nachkommastellen, immer mit Punkt. | Inkscape, LightBurn & Co. übernehmen so die echte Größe ohne DPI-Annahmen. |
 | SVG-Pfade | Ein `<path>` pro Kontur mit `id="c…"`, alle in einer Gruppe; Löcher sind eigene Pfade. Linien als `L`, Bögen als `A`, Abschluss mit `Z`. | Laser-Software behandelt jeden geschlossenen Pfad als eigenen Schnitt; einzelne Pfade lassen sich in Inkscape leicht nachbearbeiten. |
+
+## Feinschliff
+
+| Thema | Entscheidung | Begründung |
+|---|---|---|
+| Panel einklappen | Tippen auf die Arbeitsfläche (Brickifier-Vorschau, Cutliner-Zeichenfläche) und Lasso-Ziehen klappen das Einstellungs-Panel ein. | Das ausgeklappte Panel verdeckt viel vom Bild. Wer im Bild arbeitet, will es sehen. |
+| Werkzeugleiste | Cutliner-Werkzeuge schweben senkrecht oben rechts unter der Kopfleiste, nicht mittig, damit sie das Panel nie überlappen. | Im ersten Screenshot-Durchlauf lag die Leiste hinter dem ausgeklappten Panel. |
+| Ansichtsumschalter | „Original / Mono / Konturen“ (vorher „Monochrom“). | Auf 393-dp-Displays wurde „Monochrom“ abgeschnitten. |
+| Fehlermeldungen | Glas-Toasts für: Bild nicht ladbar, Kamera, Palette nicht ladbar, Mosaik-Fehler, zu wenig Speicher, OpenCV-Start, keine Konturen, Konturen gekappt (> 4000), Export fehlgeschlagen, ungültige Referenzlänge. Leerer Zustand mit Palette-Knopf, wenn keine Farbe aktiv ist. | Kein stilles Scheitern; jede Meldung sagt, was man tun kann. |
+| Screenshots | Robolectric rendert die echte App mit synthetischen Beispielbildern (keine Fremdfotos im Repo). Für den Cutliner ersetzt eine reine Kotlin-`ContourEngine` OpenCV, denn das OpenCV-Paket hat keine JVM-Binärdateien. Opt-in über `-Dbrickline.screenshotDir`, eine JVM pro Testklasse. | Reproduzierbare README-Bilder ohne Gerät. Die Konturquelle ist dafür über den manuellen DI-Container austauschbar (`AppContainer.contourEngineFactory`). |
+| Startreiter | `MainActivity` akzeptiert das Extra `com.artvanced.brickline.TAB` (0/1). | Für Screenshots und später für App-Shortcuts nutzbar. |
+| Leistung | Gemessen per `PerformanceTest` auf der JVM (Werte im README). Ein Profiling auf echten Geräten war in der Build-Umgebung nicht möglich, da dort kein Emulator läuft. | Die Messung zeigt trotzdem, dass Reglerbewegungen dank Caches (Abtastung, LUT-LRU) im Millisekundenbereich bleiben. |

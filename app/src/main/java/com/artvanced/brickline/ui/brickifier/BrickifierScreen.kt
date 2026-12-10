@@ -113,7 +113,19 @@ fun BrickifierScreen(vm: BrickifierViewModel, onImmersiveChange: (Boolean) -> Un
                     image,
                     Modifier.fillMaxSize().statusBarsPadding().padding(bottom = 120.dp),
                     filterQuality = FilterQuality.Medium,
+                    onTap = { sheetExpanded = false },
                 )
+            }
+        }
+
+        if (state.hasImage && !state.cropping && state.activeColors.isEmpty() && state.availableColors.isNotEmpty()) {
+            GlassEmptyState(
+                title = stringResource(R.string.brick_no_colors_title),
+                message = stringResource(R.string.brick_no_colors_message),
+                icon = GlassIcons.Palette,
+                modifier = Modifier.align(Alignment.Center).padding(bottom = TabBarClearance + 80.dp),
+            ) {
+                GlassButton(stringResource(R.string.palette_title), { panel = BrickPanel.Palette }, icon = GlassIcons.Palette, style = GlassButtonStyle.Accent)
             }
         }
 
