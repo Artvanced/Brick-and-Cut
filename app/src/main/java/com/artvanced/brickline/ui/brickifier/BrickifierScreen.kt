@@ -47,6 +47,11 @@ import com.artvanced.brickline.ui.TabBarClearance
 import com.artvanced.brickline.ui.common.CameraOverlay
 import com.artvanced.brickline.ui.common.CropAspect
 import com.artvanced.brickline.ui.common.CropScreen
+import com.artvanced.brickline.ui.common.ExportOption
+import com.artvanced.brickline.ui.common.ExportPanelContent
+import com.artvanced.brickline.ui.common.ShareEventsEffect
+import com.artvanced.brickline.ui.common.rememberSaveDocument
+import com.artvanced.brickline.export.ExportFormat
 import com.artvanced.brickline.ui.common.UiMessage
 import com.artvanced.brickline.ui.common.ZoomableImage
 import com.artvanced.brickline.ui.common.rememberImageSource
@@ -89,6 +94,9 @@ fun BrickifierScreen(vm: BrickifierViewModel, onImmersiveChange: (Boolean) -> Un
     val colors = GlassTheme.colors
     val nf = remember { NumberFormat.getIntegerInstance(Locale.GERMANY) }
     val df = remember { NumberFormat.getNumberInstance(Locale.GERMANY).apply { maximumFractionDigits = 1 } }
+    ShareEventsEffect(vm.shareEvents)
+    val saveDocument = rememberSaveDocument(vm::exportTo)
+    val shareTitle = stringResource(R.string.action_share)
 
     Box(Modifier.fillMaxSize()) {
         // ---- Content (blurred behind the glass) ----
@@ -152,6 +160,11 @@ fun BrickifierScreen(vm: BrickifierViewModel, onImmersiveChange: (Boolean) -> Un
                         { panel = if (panel == BrickPanel.Parts) BrickPanel.None else BrickPanel.Parts },
                         enabled = state.mosaic != null, selected = panel == BrickPanel.Parts, style = GlassButtonStyle.Ghost, size = 44.dp,
                     )
+                    GlassIconButton(
+                        GlassIcons.Share, stringResource(R.string.action_export),
+                        { panel = if (panel == BrickPanel.Export) BrickPanel.None else BrickPanel.Export },
+                        enabled = state.mosaic != null, selected = panel == BrickPanel.Export, style = GlassButtonStyle.Ghost, size = 44.dp,
+                    )
                 }
             }
 
@@ -212,6 +225,23 @@ fun BrickifierScreen(vm: BrickifierViewModel, onImmersiveChange: (Boolean) -> Un
                 onClose = { panel = BrickPanel.None },
             ) {
                 if (bom != null) PartsListContent(bom)
+            }
+            GlassOverlayPanel(
+                visible = panel == BrickPanel.Export && state.mosaic != null,
+                title = stringResource(R.string.export_title),
+                onClose = { panel = BrickPanel.None },
+            ) {
+                ExportPanelContent(
+                    options = listOf(
+                        ExportOption(ExportFormat.PNG, stringResource(R.string.export_png), GlassIcons.Photo),
+                        ExportOption(ExportFormat.PNG_HIRES, stringResource(R.string.export_png_hires), GlassIcons.Brick),
+                        ExportOption(ExportFormat.CSV, stringResource(R.string.export_csv), GlassIcons.List),
+                        ExportOption(ExportFormat.PDF, stringResource(R.string.export_pdf), GlassIcons.Grid),
+                    ),
+                    busy = state.exporting,
+                    onSave = { f -> saveDocument(f, vm.suggestedFileName(f)) },
+                    onShare = { f -> vm.share(f, shareTitle) },
+                )
             }
         }
 

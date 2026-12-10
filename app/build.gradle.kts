@@ -62,6 +62,11 @@ android {
 
     testOptions {
         unitTests.isReturnDefaultValues = true
+        unitTests.isIncludeAndroidResources = true
+        unitTests.all { test ->
+            System.getProperty("brickline.exportDir")?.let { test.systemProperty("brickline.exportDir", it) }
+            test.maxHeapSize = "2g"
+        }
     }
 
     packaging {
@@ -99,4 +104,6 @@ dependencies {
 
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.androidx.test.core)
 }

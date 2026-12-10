@@ -97,6 +97,8 @@
     <string name="pdf_plate">Platte %1$s (Spalte %2$d, Reihe %3$d)</string>
     <string name="pdf_plate_range">Noppen %1$d–%2$d (horizontal) × %3$d–%4$d (vertikal)</string>
     <string name="pdf_page">Seite %1$d / %2$d</string>
+    <string name="pdf_col_lego">LEGO-Farbe</string>
+    <string name="pdf_col_bricklink">BrickLink</string>
     <string name="pdf_rgb_note">Farbwerte am Bildschirm/Druck sind Näherungen.</string>
 
     <!-- Cutliner -->

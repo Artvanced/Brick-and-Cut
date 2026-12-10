@@ -1,5 +1,6 @@
 package com.artvanced.brickline.ui.brickifier
 
+import android.content.Intent
 import android.graphics.Bitmap
 import android.net.Uri
 import androidx.lifecycle.ViewModel
@@ -19,7 +20,14 @@ import com.artvanced.brickline.core.mosaic.Mosaic
 import com.artvanced.brickline.core.mosaic.MosaicEngine
 import com.artvanced.brickline.core.mosaic.MosaicRenderer
 import com.artvanced.brickline.core.mosaic.MosaicRequest
+import com.artvanced.brickline.export.CsvExporter
+import com.artvanced.brickline.export.ExportFormat
+import com.artvanced.brickline.export.PngExporter
 import com.artvanced.brickline.ui.common.UiMessage
+import java.io.OutputStream
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -65,6 +73,7 @@ data class BrickifierUiState(
     val mosaic: Mosaic? = null,
     val preview: Bitmap? = null,
     val computing: Boolean = false,
+    val exporting: Boolean = false,
     val message: UiMessage? = null,
 )
 
@@ -78,6 +87,10 @@ class BrickifierViewModel(private val container: AppContainer) : ViewModel() {
 
     private val _state = MutableStateFlow(BrickifierUiState())
     val state: StateFlow<BrickifierUiState> = _state.asStateFlow()
+
+    /** One-shot share intents for the screen to launch. */
+    private val _shareEvents = Channel<Intent>(Channel.BUFFERED)
+    val shareEvents: Flow<Intent> = _shareEvents.receiveAsFlow()
 
     init {
         viewModelScope.launch(Dispatchers.Default) {
@@ -218,6 +231,46 @@ class BrickifierViewModel(private val container: AppContainer) : ViewModel() {
     fun setBrightness(v: Float) = settings.update { it.copy(adjustments = it.adjustments.copy(brightness = v)) }
     fun setContrast(v: Float) = settings.update { it.copy(adjustments = it.adjustments.copy(contrast = v)) }
     fun setSaturation(v: Float) = settings.update { it.copy(adjustments = it.adjustments.copy(saturation = v)) }
+
+    // --- Export ---------------------------------------------------------------------------------
+
+    fun suggestedFileName(format: ExportFormat): String = container.exportFiles.suggestedName("mosaik", format)
+
+    private fun writeExport(format: ExportFormat, m: Mosaic, out: OutputStream) {
+        when (format) {
+            ExportFormat.PNG -> PngExporter.writePreview(m, out)
+            ExportFormat.PNG_HIRES -> PngExporter.writeHiRes(m, out)
+            ExportFormat.CSV -> out.write(CsvExporter.toCsv(m.billOfMaterials).toByteArray(Charsets.UTF_8))
+            ExportFormat.PDF -> container.pdfExporter.write(m, out)
+            ExportFormat.SVG -> error("SVG gehört zum Cutliner")
+        }
+    }
+
+    fun exportTo(format: ExportFormat, uri: Uri) {
+        val m = _state.value.mosaic ?: return
+        viewModelScope.launch {
+            _state.update { it.copy(exporting = true) }
+            val result = runCatching { container.exportFiles.writeTo(uri) { writeExport(format, m, it) } }
+            _state.update {
+                it.copy(exporting = false, message = UiMessage(if (result.isSuccess) R.string.export_done else R.string.export_failed))
+            }
+        }
+    }
+
+    fun share(format: ExportFormat, chooserTitle: String) {
+        val m = _state.value.mosaic ?: return
+        viewModelScope.launch {
+            _state.update { it.copy(exporting = true) }
+            runCatching {
+                container.exportFiles.writeForShare(suggestedFileName(format)) { writeExport(format, m, it) }
+            }.onSuccess { uri ->
+                _state.update { it.copy(exporting = false) }
+                _shareEvents.send(container.exportFiles.shareIntent(uri, format.mime, chooserTitle))
+            }.onFailure {
+                _state.update { it.copy(exporting = false, message = UiMessage(R.string.export_failed)) }
+            }
+        }
+    }
 
     fun showMessage(message: UiMessage) = _state.update { it.copy(message = message) }
     fun consumeMessage() = _state.update { it.copy(message = null) }

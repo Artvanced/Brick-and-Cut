@@ -38,3 +38,16 @@ Offene Punkte der Spezifikation wurden jeweils mit der einfacheren Lösung entsc
 | Grenzen | 1–12 Platten je Richtung, freie Größe 4–256 Noppen. | Deckt übliche Mosaike ab, Berechnung bleibt interaktiv. |
 | Vorschau | Mosaik wird im Hintergrund in eine Bitmap gerendert (Fliesen mit Fuge und Lichtkante bzw. runde Dots auf dunkler Grundplatte), Pinch-Zoom/Pan, Doppeltipp zum Zoomen/Zurücksetzen. | Flüssiges Zoomen auch bei >100.000 Teilen, kein Zeichnen pro Frame. |
 | Hintergrund-Berechnung | Einstellungen → `debounce(150 ms)` → `collectLatest` auf `Dispatchers.Default`, Abbruchpunkte zwischen den Stufen, LUT-Cache (6 Paletten). | Regler bleiben flüssig, veraltete Berechnungen werden verworfen. |
+
+## Brickifier-Export
+
+| Thema | Entscheidung | Begründung |
+|---|---|---|
+| Speichern/Teilen | Jede Exportart hat „Speichern“ (SAF `CreateDocument`) und „Teilen“ (Datei im Cache + `FileProvider` + Share-Sheet). | Vorgabe; keine Speicherberechtigung nötig. |
+| PNG | „PNG-Vorschau“ = flache Farbfelder, 10 px pro Noppe. „Hohe Auflösung“ = Teiledarstellung (Fliese/Round Tile), bis 40 px pro Noppe, lange Kante max. 8192 px. | Kleine Datei für den schnellen Überblick, große für Druck/Präsentation. |
+| CSV | Komma-getrennt (RFC 4180), UTF-8, CRLF, Spalten wie gefordert. Fehlende BrickLink-ID = leeres Feld. | Standard-CSV, lässt sich in BrickLink-/Rebrickable-Werkzeuge und Tabellen importieren. |
+| Farbkürzel | A, B, …, Z, AA, … nach Häufigkeit absteigend. | Häufigste Farben bekommen die kürzesten Kürzel; maximal zwei Zeichen bei ≤ 702 Farben. |
+| Plattenbezeichnung | Spalte als Buchstabe, Reihe als Zahl („B1“), dazu Spalte/Reihe ausgeschrieben und eine Minikarte mit markierter Platte. | Eindeutig und schnell zu finden. |
+| Koordinaten | Lokal 1…n je Platte; Kopfzeile nennt den globalen Noppenbereich. Dicke Linie alle 8 Noppen. | Beim Bauen zählt man innerhalb der Platte; die 8er-Linien erleichtern das Abzählen. |
+| Kontrast der Kürzel | Schwarz oder Weiß, je nachdem welches den höheren WCAG-Kontrast zur Zellfarbe hat. | Lesbar auf hellen und dunklen Farben. |
+| PDF-Test | `PdfDocument` hat in Robolectric kein natives Backend. Die Seiten werden deshalb als Zeichenfunktionen erzeugt; der Test rendert dieselben Funktionen in Bitmaps. | Prüft Seitenzahl und Layout ohne Gerät. |
