@@ -131,6 +131,11 @@
     <string name="cut_scale_set">Maßstab: %1$s mm/px · Bild %2$s × %3$s mm</string>
     <string name="cut_scale_none">Kein Maßstab gesetzt</string>
     <string name="cut_scale_invalid">Bitte eine Länge größer 0 eingeben.</string>
+    <string name="cut_lasso_hint">Umkreise Konturen mit einem Finger. Zwei Finger zoomen.</string>
+    <string name="cut_select_hint">Tippe eine Kontur an, um sie auszuwählen.</string>
+    <string name="cut_scale_points">Abstand im Bild: %1$s px</string>
+    <string name="cut_export_title">SVG exportieren</string>
+    <string name="cut_svg_mm">Echte Größe: %1$s × %2$s mm</string>
     <string name="cut_svg_px_hint">Kein Maßstab gesetzt – die SVG wird in Pixeln exportiert.</string>
     <string name="cut_no_contours">Keine Konturen gefunden. Passe Schwellwert oder Mindestgröße an.</string>
     <string name="cut_opencv_failed">Bildverarbeitung konnte nicht gestartet werden.</string>

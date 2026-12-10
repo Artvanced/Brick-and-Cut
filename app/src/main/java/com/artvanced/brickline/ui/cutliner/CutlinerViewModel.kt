@@ -1,5 +1,6 @@
 package com.artvanced.brickline.ui.cutliner
 
+import android.content.Intent
 import android.graphics.Bitmap
 import android.net.Uri
 import androidx.lifecycle.ViewModel
@@ -10,6 +11,14 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import com.artvanced.brickline.AppContainer
 import com.artvanced.brickline.R
 import com.artvanced.brickline.core.contour.ContourExtractor
+import com.artvanced.brickline.core.contour.ContourSelection
+import com.artvanced.brickline.core.contour.ContourSignature
+import com.artvanced.brickline.core.contour.Vec2
+import com.artvanced.brickline.export.ExportFormat
+import com.artvanced.brickline.export.SvgExporter
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.receiveAsFlow
 import com.artvanced.brickline.core.contour.CutParams
 import com.artvanced.brickline.core.contour.VectorContour
 import com.artvanced.brickline.core.image.CropRect
@@ -46,8 +55,17 @@ data class CutlinerUiState(
     val usedThreshold: Int = 128,
     val view: CutView = CutView.Mono,
     val mono: Bitmap? = null,
+    /** Contours currently shown/exported (deleted ones filtered out). */
     val contours: List<VectorContour> = emptyList(),
     val computing: Boolean = false,
+    val tool: CutTool = CutTool.Select,
+    val selected: Set<Int> = emptySet(),
+    val lasso: List<Vec2> = emptyList(),
+    val scalePoints: List<Vec2> = emptyList(),
+    val scaleDialog: Boolean = false,
+    /** Millimetres per image pixel, null = no scale set. */
+    val mmPerPx: Double? = null,
+    val exporting: Boolean = false,
     val message: UiMessage? = null,
 )
 
@@ -62,6 +80,17 @@ class CutlinerViewModel(private val container: AppContainer) : ViewModel() {
 
     private val _state = MutableStateFlow(CutlinerUiState())
     val state: StateFlow<CutlinerUiState> = _state.asStateFlow()
+
+    /** Raw result of the last pass, before deletions are applied. */
+    private var rawContours: List<VectorContour> = emptyList()
+    /** Deleted contours, recognised again after the parameters change. */
+    private val deleted = ArrayList<ContourSignature>()
+
+    private val _shareEvents = Channel<Intent>(Channel.BUFFERED)
+    val shareEvents: Flow<Intent> = _shareEvents.receiveAsFlow()
+
+    private fun visible(raw: List<VectorContour>) =
+        if (deleted.isEmpty()) raw else raw.filter { c -> deleted.none { it.matches(c) } }
 
     init {
         viewModelScope.launch {
@@ -78,12 +107,16 @@ class CutlinerViewModel(private val container: AppContainer) : ViewModel() {
                         }
                     }
                     result.onSuccess { r ->
+                        rawContours = r.contours
+                        val shown = visible(r.contours)
+                        val ids = shown.map { c -> c.id }.toSet()
                         _state.update {
                             it.copy(
                                 otsuThreshold = r.otsuThreshold,
                                 usedThreshold = r.usedThreshold,
                                 mono = r.mono,
-                                contours = r.contours,
+                                contours = shown,
+                                selected = it.selected intersect ids,
                                 computing = false,
                                 message = if (r.contours.isEmpty()) UiMessage(R.string.cut_no_contours) else it.message,
                             )
@@ -103,9 +136,12 @@ class CutlinerViewModel(private val container: AppContainer) : ViewModel() {
             _state.update { it.copy(loadingImage = true) }
             runCatching { container.imageLoader.load(uri) }
                 .onSuccess { bmp ->
+                    deleted.clear()
+                    rawContours = emptyList()
                     _state.update {
                         it.copy(hasImage = true, original = bmp, cropRect = null, image = bmp, cropping = true,
-                            loadingImage = false, contours = emptyList(), mono = null)
+                            loadingImage = false, contours = emptyList(), mono = null, selected = emptySet(),
+                            scalePoints = emptyList(), mmPerPx = null, lasso = emptyList())
                     }
                     params.update { it.copy(threshold = null) }
                     image.value = bmp
@@ -121,7 +157,9 @@ class CutlinerViewModel(private val container: AppContainer) : ViewModel() {
         val src = _state.value.original ?: return
         viewModelScope.launch {
             val cropped = withContext(Dispatchers.Default) { src.crop(rect) }
-            _state.update { it.copy(cropRect = rect, image = cropped, cropping = false) }
+            // Coordinates change with the crop; the mm/px scale stays valid (no resampling).
+            deleted.clear()
+            _state.update { it.copy(cropRect = rect, image = cropped, cropping = false, selected = emptySet(), scalePoints = emptyList()) }
             image.value = cropped
         }
     }
@@ -142,6 +180,112 @@ class CutlinerViewModel(private val container: AppContainer) : ViewModel() {
     fun setLinesAndArcs(on: Boolean) = setParams { it.copy(linesAndArcs = on) }
 
     fun setView(v: CutView) = _state.update { it.copy(view = v) }
+
+    // --- Editing ------------------------------------------------------------------------------
+
+    fun setTool(tool: CutTool) = _state.update {
+        it.copy(tool = tool, lasso = emptyList(), scalePoints = if (tool == CutTool.Scale) emptyList() else it.scalePoints)
+    }
+
+    /** Tap in image coordinates. Returns true if the selection changed (for haptics). */
+    fun tapAt(p: Vec2, tolerancePx: Float): Boolean {
+        val s = _state.value
+        return when (s.tool) {
+            CutTool.Scale -> {
+                val pts = if (s.scalePoints.size >= 2) listOf(p) else s.scalePoints + p
+                _state.update { it.copy(scalePoints = pts, scaleDialog = pts.size == 2) }
+                true
+            }
+            else -> {
+                val hit = ContourSelection.pick(s.contours, p, tolerancePx)
+                val next = when {
+                    hit == null -> emptySet()
+                    hit.id in s.selected -> s.selected - hit.id
+                    else -> s.selected + hit.id
+                }
+                _state.update { it.copy(selected = next) }
+                next != s.selected
+            }
+        }
+    }
+
+    fun updateLasso(points: List<Vec2>) = _state.update { it.copy(lasso = points) }
+
+    /** Selects all contours completely inside the lasso; returns how many were added. */
+    fun finishLasso(points: List<Vec2>, minStepPx: Float): Int {
+        val poly = ContourSelection.thinLasso(points, minStepPx)
+        val hits = ContourSelection.lasso(_state.value.contours, poly).map { it.id }
+        val before = _state.value.selected
+        _state.update { it.copy(lasso = emptyList(), selected = it.selected + hits) }
+        return (before + hits).size - before.size
+    }
+
+    fun clearSelection() = _state.update { it.copy(selected = emptySet()) }
+
+    fun deleteSelected(): Int {
+        val s = _state.value
+        val gone = s.contours.filter { it.id in s.selected }
+        if (gone.isEmpty()) return 0
+        deleted += gone.map { it.signature() }
+        _state.update {
+            it.copy(
+                contours = visible(rawContours),
+                selected = emptySet(),
+                message = UiMessage(R.string.cut_deleted, listOf(gone.size)),
+            )
+        }
+        return gone.size
+    }
+
+    // --- Scale -------------------------------------------------------------------------------
+
+    fun cancelScale() = _state.update { it.copy(scaleDialog = false, scalePoints = emptyList()) }
+
+    /** Sets the scale from the two reference points and the real distance in mm. */
+    fun confirmScale(mm: Double): Boolean {
+        val pts = _state.value.scalePoints
+        val distPx = if (pts.size == 2) pts[0].dist(pts[1]).toDouble() else 0.0
+        if (mm <= 0 || distPx <= 0) {
+            _state.update { it.copy(message = UiMessage(R.string.cut_scale_invalid)) }
+            return false
+        }
+        _state.update { it.copy(mmPerPx = mm / distPx, scaleDialog = false, tool = CutTool.Select) }
+        return true
+    }
+
+    // --- SVG export ----------------------------------------------------------------------------
+
+    fun suggestedFileName(): String = container.exportFiles.suggestedName("umrisse", ExportFormat.SVG)
+
+    private fun svg(): String? {
+        val s = _state.value
+        val img = s.image ?: return null
+        return SvgExporter.export(s.contours, img.width, img.height, s.mmPerPx)
+    }
+
+    fun exportSvg(uri: Uri) {
+        val text = svg() ?: return
+        viewModelScope.launch {
+            _state.update { it.copy(exporting = true) }
+            val r = runCatching { container.exportFiles.writeTo(uri) { it.write(text.toByteArray(Charsets.UTF_8)) } }
+            _state.update { it.copy(exporting = false, message = UiMessage(if (r.isSuccess) R.string.export_done else R.string.export_failed)) }
+        }
+    }
+
+    fun shareSvg(chooserTitle: String) {
+        val text = svg() ?: return
+        viewModelScope.launch {
+            _state.update { it.copy(exporting = true) }
+            runCatching {
+                container.exportFiles.writeForShare(suggestedFileName()) { it.write(text.toByteArray(Charsets.UTF_8)) }
+            }.onSuccess { uri ->
+                _state.update { it.copy(exporting = false) }
+                _shareEvents.send(container.exportFiles.shareIntent(uri, ExportFormat.SVG.mime, chooserTitle))
+            }.onFailure {
+                _state.update { it.copy(exporting = false, message = UiMessage(R.string.export_failed)) }
+            }
+        }
+    }
 
     fun showMessage(m: UiMessage) = _state.update { it.copy(message = m) }
     fun consumeMessage() = _state.update { it.copy(message = null) }

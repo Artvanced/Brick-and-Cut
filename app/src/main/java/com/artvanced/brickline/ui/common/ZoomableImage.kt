@@ -35,6 +35,8 @@ class ZoomState {
         // Keep the content under the centroid fixed while zooming.
         pan = (pan - centroid) * f + centroid + panDelta
         zoom = newZoom
+        // At fit size there is nothing to pan to; snap back to centre.
+        if (newZoom <= minZoom + 1e-3f) pan = Offset.Zero
     }
 }
 
