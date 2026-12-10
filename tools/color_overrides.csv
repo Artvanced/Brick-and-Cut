@@ -1,0 +1,80 @@
+# Kuratierte Zuordnung Rebrickable-Farb-ID -> BrickLink-Farb-ID / LEGO-Farbe.
+# Wird nur benutzt, wenn build_palette.py OHNE Rebrickable-API-Key läuft.
+# Leere Felder = unbekannt (lieber leer als falsch). Mit API-Key kommen die Werte direkt von Rebrickable.
+rebrickable_id,bricklink_id,lego_id,lego_name
+0,11,26,Black
+1,7,23,Bright Blue
+2,6,28,Dark Green
+3,39,107,Bright Bluish Green
+4,5,21,Bright Red
+5,47,221,Bright Purple
+6,8,25,Earth Orange
+7,9,2,Grey
+8,10,27,Dark Grey
+10,36,37,Bright Green
+13,23,,
+14,3,24,Bright Yellow
+15,1,1,White
+19,2,5,Brick Yellow
+22,24,,
+25,4,106,Bright Orange
+26,71,124,Bright Reddish Violet
+27,34,119,Bright Yellowish Green
+28,69,138,Sand Yellow
+29,104,222,Light Purple
+30,157,324,Medium Lavender
+31,154,325,Lavender
+33,14,43,Tr. Blue
+34,20,48,Tr. Green
+35,108,311,Tr. Bright Green
+36,17,41,Tr. Red
+40,13,111,Tr. Brown
+41,15,42,Tr. Light Blue
+42,16,49,Tr. Fluore. Green
+45,50,113,Tr. Medi. Reddish Violet
+46,19,44,Tr. Yellow
+47,12,40,Transparent
+52,51,126,Tr. Bright Bluish Violet
+57,18,,
+68,96,,
+70,88,192,Reddish Brown
+71,86,194,Medium Stone Grey
+72,85,199,Dark Stone Grey
+73,42,102,Medium Blue
+77,56,,
+78,90,283,Light Nougat
+80,67,,
+82,65,,
+84,150,312,Medium Nougat
+85,89,268,Medium Lilac
+86,,,
+92,28,18,Nougat
+114,100,,
+117,101,,
+125,32,,
+129,102,,
+135,66,,
+143,74,,
+158,158,326,Spring Yellowish Green
+179,95,315,Silver Metallic
+182,98,182,Tr. Bright Orange
+191,110,191,Flame Yellowish Orange
+212,105,212,Light Royal Blue
+226,103,226,Cool Yellow
+272,63,140,Earth Blue
+288,80,141,Earth Green
+297,115,297,Warm Gold
+308,120,308,Dark Brown
+313,72,,
+320,59,154,New Dark Red
+321,153,321,Dark Azur
+322,156,322,Medium Azur
+323,152,323,Aqua
+326,155,330,Olive Green
+378,48,151,Sand Green
+379,55,135,Sand Blue
+462,31,,
+484,68,38,Dark Orange
+1000,159,,
+1003,162,,
+1050,220,353,Vibrant Coral

@@ -1,0 +1,2417 @@
+{
+ "schema": 1,
+ "generated": "2026-12-10",
+ "source": "Rebrickable CSV downloads (rebrickable.com/downloads); external IDs: LDraw LDConfig.ldr + tools/color_overrides.csv",
+ "currentSince": 2025,
+ "note": "RGB values are approximations of the real plastic colours.",
+ "parts": [
+  {
+   "id": "3070b",
+   "type": "TILE_SQUARE",
+   "name": "Tile 1 x 1 with Groove"
+  },
+  {
+   "id": "98138",
+   "type": "TILE_ROUND",
+   "name": "Tile Round 1 x 1"
+  }
+ ],
+ "colors": [
+  {
+   "rebrickableId": 0,
+   "name": "Black",
+   "rgb": "05131D",
+   "bricklinkId": 11,
+   "legoId": 26,
+   "legoName": "Black",
+   "transparent": false,
+   "finish": "solid",
+   "current": true,
+   "parts": {
+    "3070b": {
+     "firstYear": 1974,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "307026"
+     ]
+    },
+    "98138": {
+     "firstYear": 2016,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6139403",
+      "6284070"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 1,
+   "name": "Blue",
+   "rgb": "0055BF",
+   "bricklinkId": 7,
+   "legoId": 23,
+   "legoName": "Bright Blue",
+   "transparent": false,
+   "finish": "solid",
+   "current": true,
+   "parts": {
+    "3070b": {
+     "firstYear": 1974,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "307023",
+      "307073",
+      "4206330"
+     ]
+    },
+    "98138": {
+     "firstYear": 2013,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6009460",
+      "6284575"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 2,
+   "name": "Green",
+   "rgb": "237841",
+   "bricklinkId": 6,
+   "legoId": 28,
+   "legoName": "Dark Green",
+   "transparent": false,
+   "finish": "solid",
+   "current": true,
+   "parts": {
+    "3070b": {
+     "firstYear": 2001,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "307028",
+      "4140299",
+      "4157128",
+      "4238528",
+      "4558593"
+     ]
+    },
+    "98138": {
+     "firstYear": 2022,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6009458",
+      "6396247"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 3,
+   "name": "Dark Turquoise",
+   "rgb": "008F9B",
+   "bricklinkId": 39,
+   "legoId": 107,
+   "legoName": "Bright Bluish Green",
+   "transparent": false,
+   "finish": "solid",
+   "current": true,
+   "parts": {
+    "3070b": {
+     "firstYear": 2019,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6213782"
+     ]
+    },
+    "98138": {
+     "firstYear": 2021,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6311437"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 4,
+   "name": "Red",
+   "rgb": "C91A09",
+   "bricklinkId": 5,
+   "legoId": 21,
+   "legoName": "Bright Red",
+   "transparent": false,
+   "finish": "solid",
+   "current": true,
+   "parts": {
+    "3070b": {
+     "firstYear": 1974,
+     "lastYear": 2027,
+     "current": true,
+     "elementIds": [
+      "307021"
+     ]
+    },
+    "98138": {
+     "firstYear": 2016,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6063445",
+      "6284574"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 5,
+   "name": "Dark Pink",
+   "rgb": "C870A0",
+   "bricklinkId": 47,
+   "legoId": 221,
+   "legoName": "Bright Purple",
+   "transparent": false,
+   "finish": "solid",
+   "current": true,
+   "parts": {
+    "3070b": {
+     "firstYear": 2016,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6133726"
+     ]
+    },
+    "98138": {
+     "firstYear": 2020,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6322821"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 6,
+   "name": "Brown",
+   "rgb": "583927",
+   "bricklinkId": 8,
+   "legoId": 25,
+   "legoName": "Earth Orange",
+   "transparent": false,
+   "finish": "solid",
+   "current": false,
+   "parts": {
+    "3070b": {
+     "firstYear": 2003,
+     "lastYear": 2005,
+     "current": false,
+     "elementIds": [
+      "307025",
+      "4181973"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 7,
+   "name": "Light Gray",
+   "rgb": "9BA19D",
+   "bricklinkId": 9,
+   "legoId": 2,
+   "legoName": "Grey",
+   "transparent": false,
+   "finish": "solid",
+   "current": false,
+   "parts": {
+    "3070b": {
+     "firstYear": 1979,
+     "lastYear": 2003,
+     "current": false,
+     "elementIds": [
+      "307002",
+      "307052"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 8,
+   "name": "Dark Gray",
+   "rgb": "6D6E5C",
+   "bricklinkId": 10,
+   "legoId": 27,
+   "legoName": "Dark Grey",
+   "transparent": false,
+   "finish": "solid",
+   "current": false,
+   "parts": {
+    "3070b": {
+     "firstYear": 2001,
+     "lastYear": 2004,
+     "current": false,
+     "elementIds": [
+      "4173260"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 10,
+   "name": "Bright Green",
+   "rgb": "4B9F4A",
+   "bricklinkId": 36,
+   "legoId": 37,
+   "legoName": "Bright Green",
+   "transparent": false,
+   "finish": "solid",
+   "current": true,
+   "parts": {
+    "3070b": {
+     "firstYear": 2017,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6172375"
+     ]
+    },
+    "98138": {
+     "firstYear": 2021,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6353793"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 13,
+   "name": "Pink",
+   "rgb": "FC97AC",
+   "bricklinkId": 23,
+   "legoId": 9,
+   "legoName": "Light Reddish Violet",
+   "transparent": false,
+   "finish": "solid",
+   "current": false,
+   "parts": {
+    "3070b": {
+     "firstYear": null,
+     "lastYear": null,
+     "current": false,
+     "elementIds": [
+      "307009",
+      "4108112"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 14,
+   "name": "Yellow",
+   "rgb": "F2CD37",
+   "bricklinkId": 3,
+   "legoId": 24,
+   "legoName": "Bright Yellow",
+   "transparent": false,
+   "finish": "solid",
+   "current": true,
+   "parts": {
+    "3070b": {
+     "firstYear": 1979,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "307024"
+     ]
+    },
+    "98138": {
+     "firstYear": 2017,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6070714",
+      "6284577"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 15,
+   "name": "White",
+   "rgb": "FFFFFF",
+   "bricklinkId": 1,
+   "legoId": 1,
+   "legoName": "White",
+   "transparent": false,
+   "finish": "solid",
+   "current": true,
+   "parts": {
+    "3070b": {
+     "firstYear": 1976,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "307001",
+      "6550138"
+     ]
+    },
+    "98138": {
+     "firstYear": 2012,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "4646844",
+      "6001549",
+      "6284572",
+      "6564903"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 19,
+   "name": "Tan",
+   "rgb": "E4CD9E",
+   "bricklinkId": 2,
+   "legoId": 5,
+   "legoName": "Brick Yellow",
+   "transparent": false,
+   "finish": "solid",
+   "current": true,
+   "parts": {
+    "3070b": {
+     "firstYear": 1999,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "4125253"
+     ]
+    },
+    "98138": {
+     "firstYear": 2016,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6139649",
+      "6284573"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 22,
+   "name": "Purple",
+   "rgb": "81007B",
+   "bricklinkId": 24,
+   "legoId": 104,
+   "legoName": "Bright Violet",
+   "transparent": false,
+   "finish": "solid",
+   "current": false,
+   "parts": {
+    "3070b": {
+     "firstYear": 1999,
+     "lastYear": 1999,
+     "current": false,
+     "elementIds": [
+      "4125279"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 25,
+   "name": "Orange",
+   "rgb": "FE8A18",
+   "bricklinkId": 4,
+   "legoId": 106,
+   "legoName": "Bright Orange",
+   "transparent": false,
+   "finish": "solid",
+   "current": true,
+   "parts": {
+    "3070b": {
+     "firstYear": 2009,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "4119670",
+      "4277770",
+      "4558595"
+     ]
+    },
+    "98138": {
+     "firstYear": 2013,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6009459",
+      "6284582"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 26,
+   "name": "Magenta",
+   "rgb": "923978",
+   "bricklinkId": 71,
+   "legoId": 124,
+   "legoName": "Bright Reddish Violet",
+   "transparent": false,
+   "finish": "solid",
+   "current": true,
+   "parts": {
+    "3070b": {
+     "firstYear": 2015,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6099364"
+     ]
+    },
+    "98138": {
+     "firstYear": 2020,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6322816"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 27,
+   "name": "Lime",
+   "rgb": "BBE90B",
+   "bricklinkId": 34,
+   "legoId": 119,
+   "legoName": "Bright Yellowish Green",
+   "transparent": false,
+   "finish": "solid",
+   "current": true,
+   "parts": {
+    "3070b": {
+     "firstYear": 2009,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "4537251"
+     ]
+    },
+    "98138": {
+     "firstYear": 2014,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6057878",
+      "6284583"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 28,
+   "name": "Dark Tan",
+   "rgb": "958A73",
+   "bricklinkId": 69,
+   "legoId": 138,
+   "legoName": "Sand Yellow",
+   "transparent": false,
+   "finish": "solid",
+   "current": true,
+   "parts": {
+    "3070b": {
+     "firstYear": 2013,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6055172"
+     ]
+    },
+    "98138": {
+     "firstYear": 2020,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6322841"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 29,
+   "name": "Bright Pink",
+   "rgb": "E4ADC8",
+   "bricklinkId": 104,
+   "legoId": 222,
+   "legoName": "Light Purple",
+   "transparent": false,
+   "finish": "solid",
+   "current": true,
+   "parts": {
+    "3070b": {
+     "firstYear": 2011,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "4580007",
+      "6251940"
+     ]
+    },
+    "98138": {
+     "firstYear": 2014,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "4653290",
+      "6055380",
+      "6284587"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 30,
+   "name": "Medium Lavender",
+   "rgb": "AC78BA",
+   "bricklinkId": 157,
+   "legoId": 324,
+   "legoName": "Medium Lavender",
+   "transparent": false,
+   "finish": "solid",
+   "current": true,
+   "parts": {
+    "3070b": {
+     "firstYear": 2016,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6097301"
+     ]
+    },
+    "98138": {
+     "firstYear": 2022,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6346374"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 31,
+   "name": "Lavender",
+   "rgb": "E1D5ED",
+   "bricklinkId": 154,
+   "legoId": 325,
+   "legoName": "Lavender",
+   "transparent": false,
+   "finish": "solid",
+   "current": true,
+   "parts": {
+    "3070b": {
+     "firstYear": 2020,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6211403"
+     ]
+    },
+    "98138": {
+     "firstYear": 2020,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6322820"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 33,
+   "name": "Trans-Dark Blue",
+   "rgb": "0020A0",
+   "bricklinkId": 14,
+   "legoId": 43,
+   "legoName": "Transparent Blue",
+   "transparent": true,
+   "finish": "transparent",
+   "current": true,
+   "parts": {
+    "3070b": {
+     "firstYear": 1990,
+     "lastYear": 2005,
+     "current": false,
+     "elementIds": [
+      "3003943",
+      "4188281",
+      "4218438",
+      "4541723"
+     ]
+    },
+    "98138": {
+     "firstYear": 2012,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "4646861",
+      "6273627",
+      "6514190"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 34,
+   "name": "Trans-Green",
+   "rgb": "84B68D",
+   "bricklinkId": 20,
+   "legoId": 48,
+   "legoName": "Transparent Green",
+   "transparent": true,
+   "finish": "transparent",
+   "current": true,
+   "parts": {
+    "3070b": {
+     "firstYear": 1986,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "3003948",
+      "4216384",
+      "6254249",
+      "6581818"
+     ]
+    },
+    "98138": {
+     "firstYear": 2012,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "4646860",
+      "6274742",
+      "6514194"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 35,
+   "name": "Trans-Bright Green",
+   "rgb": "D9E4A7",
+   "bricklinkId": 108,
+   "legoId": 311,
+   "legoName": "Transparent Bright Green",
+   "transparent": true,
+   "finish": "transparent",
+   "current": true,
+   "parts": {
+    "98138": {
+     "firstYear": 2016,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6148244",
+      "6274748",
+      "6514198"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 36,
+   "name": "Trans-Red",
+   "rgb": "C91A09",
+   "bricklinkId": 17,
+   "legoId": 41,
+   "legoName": "Transparent Red",
+   "transparent": true,
+   "finish": "transparent",
+   "current": true,
+   "parts": {
+    "3070b": {
+     "firstYear": 1984,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "3003941",
+      "6254248",
+      "6581817"
+     ]
+    },
+    "98138": {
+     "firstYear": 2012,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "4646864",
+      "6258607",
+      "6514189"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 40,
+   "name": "Trans-Brown",
+   "rgb": "635F52",
+   "bricklinkId": 13,
+   "legoId": 111,
+   "legoName": "Transparent Brown",
+   "transparent": true,
+   "finish": "transparent",
+   "current": false,
+   "parts": {
+    "3070b": {
+     "firstYear": 2003,
+     "lastYear": 2024,
+     "current": false,
+     "elementIds": [
+      "4177048",
+      "4529684",
+      "6038458",
+      "6254253",
+      "6514259"
+     ]
+    },
+    "98138": {
+     "firstYear": 2015,
+     "lastYear": 2024,
+     "current": false,
+     "elementIds": [
+      "6079000",
+      "6274744",
+      "6514195"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 41,
+   "name": "Trans-Light Blue",
+   "rgb": "AEEFEC",
+   "bricklinkId": 15,
+   "legoId": 42,
+   "legoName": "Transparent Light Blue",
+   "transparent": true,
+   "finish": "transparent",
+   "current": true,
+   "parts": {
+    "3070b": {
+     "firstYear": 2013,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "4175010",
+      "6051921",
+      "6254256",
+      "6514261"
+     ]
+    },
+    "98138": {
+     "firstYear": 2013,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6022171",
+      "6274739",
+      "6514192"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 42,
+   "name": "Trans-Neon Green",
+   "rgb": "F8F184",
+   "bricklinkId": 16,
+   "legoId": 49,
+   "legoName": "Transparent Fluorescent Green",
+   "transparent": true,
+   "finish": "transparent",
+   "current": false,
+   "parts": {
+    "3070b": {
+     "firstYear": 2004,
+     "lastYear": 2004,
+     "current": false,
+     "elementIds": [
+      "4191196"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 45,
+   "name": "Trans-Dark Pink",
+   "rgb": "DF6695",
+   "bricklinkId": 50,
+   "legoId": 113,
+   "legoName": "Transparent Medium Reddish Violet",
+   "transparent": true,
+   "finish": "transparent",
+   "current": true,
+   "parts": {
+    "98138": {
+     "firstYear": 2014,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6053876",
+      "6274745",
+      "6514196"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 46,
+   "name": "Trans-Yellow",
+   "rgb": "F5CD2F",
+   "bricklinkId": 19,
+   "legoId": 44,
+   "legoName": "Transparent Yellow",
+   "transparent": true,
+   "finish": "transparent",
+   "current": true,
+   "parts": {
+    "3070b": {
+     "firstYear": 1993,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "3003944",
+      "307044",
+      "6088721",
+      "6636668"
+     ]
+    },
+    "98138": {
+     "firstYear": 2012,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "4650500",
+      "6274740",
+      "6514193"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 47,
+   "name": "Trans-Clear",
+   "rgb": "FCFCFC",
+   "bricklinkId": 12,
+   "legoId": 40,
+   "legoName": "Transparent",
+   "transparent": true,
+   "finish": "transparent",
+   "current": true,
+   "parts": {
+    "3070b": {
+     "firstYear": 2013,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "4162145",
+      "6047501",
+      "6254254",
+      "6581822"
+     ]
+    },
+    "98138": {
+     "firstYear": 2012,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "4650498",
+      "6274738",
+      "6514191"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 52,
+   "name": "Trans-Purple",
+   "rgb": "A5A5CB",
+   "bricklinkId": 51,
+   "legoId": 126,
+   "legoName": "Transparent Bright Bluish Violet",
+   "transparent": true,
+   "finish": "transparent",
+   "current": true,
+   "parts": {
+    "98138": {
+     "firstYear": 2014,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6065505",
+      "6325432",
+      "6514201"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 57,
+   "name": "Trans-Neon Orange",
+   "rgb": "FF800D",
+   "bricklinkId": 18,
+   "legoId": 47,
+   "legoName": "Transparent Fluorescent Reddish Orange",
+   "transparent": true,
+   "finish": "transparent",
+   "current": false,
+   "parts": {
+    "3070b": {
+     "firstYear": null,
+     "lastYear": null,
+     "current": false,
+     "elementIds": [
+      "4112535"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 68,
+   "name": "Very Light Orange",
+   "rgb": "F3CF9B",
+   "bricklinkId": 96,
+   "legoId": 36,
+   "legoName": "Light Yellowish Orange",
+   "transparent": false,
+   "finish": "solid",
+   "current": false,
+   "parts": {
+    "3070b": {
+     "firstYear": null,
+     "lastYear": null,
+     "current": false,
+     "elementIds": [
+      "4203654"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 70,
+   "name": "Reddish Brown",
+   "rgb": "582A12",
+   "bricklinkId": 88,
+   "legoId": 192,
+   "legoName": "Reddish Brown",
+   "transparent": false,
+   "finish": "solid",
+   "current": true,
+   "parts": {
+    "3070b": {
+     "firstYear": 2004,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "4211288"
+     ]
+    },
+    "98138": {
+     "firstYear": 2016,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6133854",
+      "6284586"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 71,
+   "name": "Light Bluish Gray",
+   "rgb": "A0A5A9",
+   "bricklinkId": 86,
+   "legoId": 194,
+   "legoName": "Medium Stone Grey",
+   "transparent": false,
+   "finish": "solid",
+   "current": true,
+   "parts": {
+    "3070b": {
+     "firstYear": 2004,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "4211415"
+     ]
+    },
+    "98138": {
+     "firstYear": 2011,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "4650260",
+      "6284071"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 72,
+   "name": "Dark Bluish Gray",
+   "rgb": "6C6E68",
+   "bricklinkId": 85,
+   "legoId": 199,
+   "legoName": "Dark Stone Grey",
+   "transparent": false,
+   "finish": "solid",
+   "current": true,
+   "parts": {
+    "3070b": {
+     "firstYear": 2004,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "4210848"
+     ]
+    },
+    "98138": {
+     "firstYear": 2018,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6222416",
+      "6284596"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 73,
+   "name": "Medium Blue",
+   "rgb": "5A93DB",
+   "bricklinkId": 42,
+   "legoId": 102,
+   "legoName": "Medium Blue",
+   "transparent": false,
+   "finish": "solid",
+   "current": false,
+   "parts": {
+    "3070b": {
+     "firstYear": 2008,
+     "lastYear": 2024,
+     "current": false,
+     "elementIds": [
+      "4235958",
+      "4527526"
+     ]
+    },
+    "98138": {
+     "firstYear": 2015,
+     "lastYear": 2022,
+     "current": false,
+     "elementIds": [
+      "6124611",
+      "6284602"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 77,
+   "name": "Light Pink",
+   "rgb": "FECCCF",
+   "bricklinkId": 56,
+   "legoId": 223,
+   "legoName": "Light Pink",
+   "transparent": false,
+   "finish": "solid",
+   "current": false,
+   "parts": {
+    "3070b": {
+     "firstYear": 1993,
+     "lastYear": 1993,
+     "current": false,
+     "elementIds": []
+    }
+   }
+  },
+  {
+   "rebrickableId": 78,
+   "name": "Light Nougat",
+   "rgb": "F6D7B3",
+   "bricklinkId": 90,
+   "legoId": 283,
+   "legoName": "Light Nougat",
+   "transparent": false,
+   "finish": "solid",
+   "current": true,
+   "parts": {
+    "3070b": {
+     "firstYear": 2024,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "4496991",
+      "6078399",
+      "6480394"
+     ]
+    },
+    "98138": {
+     "firstYear": 2014,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6056616",
+      "6315196"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 80,
+   "name": "Metallic Silver",
+   "rgb": "A5A9B4",
+   "bricklinkId": 67,
+   "legoId": null,
+   "legoName": null,
+   "transparent": false,
+   "finish": "metallic",
+   "current": true,
+   "parts": {
+    "3070b": {
+     "firstYear": 2018,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6237120",
+      "6546115"
+     ]
+    },
+    "98138": {
+     "firstYear": 2026,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6284155",
+      "6616668"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 82,
+   "name": "Metallic Gold",
+   "rgb": "DBAC34",
+   "bricklinkId": 65,
+   "legoId": null,
+   "legoName": null,
+   "transparent": false,
+   "finish": "metallic",
+   "current": true,
+   "parts": {
+    "3070b": {
+     "firstYear": 2019,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6264167",
+      "6538102"
+     ]
+    },
+    "98138": {
+     "firstYear": 2026,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6618665"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 84,
+   "name": "Medium Nougat",
+   "rgb": "AA7D55",
+   "bricklinkId": 150,
+   "legoId": 312,
+   "legoName": "Medium Nougat",
+   "transparent": false,
+   "finish": "solid",
+   "current": true,
+   "parts": {
+    "3070b": {
+     "firstYear": 2017,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6177146"
+     ]
+    },
+    "98138": {
+     "firstYear": 2015,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6055383",
+      "6284589"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 85,
+   "name": "Dark Purple",
+   "rgb": "3F3691",
+   "bricklinkId": 89,
+   "legoId": 268,
+   "legoName": "Medium Lilac",
+   "transparent": false,
+   "finish": "solid",
+   "current": true,
+   "parts": {
+    "3070b": {
+     "firstYear": 2017,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6167457"
+     ]
+    },
+    "98138": {
+     "firstYear": 2024,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6476247"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 86,
+   "name": "Light Brown",
+   "rgb": "7C503A",
+   "bricklinkId": null,
+   "legoId": 217,
+   "legoName": "Brown",
+   "transparent": false,
+   "finish": "solid",
+   "current": false,
+   "parts": {
+    "3070b": {
+     "firstYear": 2005,
+     "lastYear": 2005,
+     "current": false,
+     "elementIds": [
+      "4497023"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 92,
+   "name": "Nougat",
+   "rgb": "D09168",
+   "bricklinkId": 28,
+   "legoId": 18,
+   "legoName": "Nougat",
+   "transparent": false,
+   "finish": "solid",
+   "current": true,
+   "parts": {
+    "3070b": {
+     "firstYear": 2023,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "4497058",
+      "6419170"
+     ]
+    },
+    "98138": {
+     "firstYear": 2022,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6343472"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 114,
+   "name": "Glitter Trans-Dark Pink",
+   "rgb": "DF6695",
+   "bricklinkId": 100,
+   "legoId": 114,
+   "legoName": "Transparent Medium Reddish-Violet w. Glitter 2%",
+   "transparent": true,
+   "finish": "glitter",
+   "current": false,
+   "parts": {
+    "98138": {
+     "firstYear": 2020,
+     "lastYear": 2021,
+     "current": false,
+     "elementIds": [
+      "6325421"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 117,
+   "name": "Glitter Trans-Clear",
+   "rgb": "FFFFFF",
+   "bricklinkId": 101,
+   "legoId": 117,
+   "legoName": "Transparent Glitter",
+   "transparent": true,
+   "finish": "glitter",
+   "current": false,
+   "parts": {
+    "98138": {
+     "firstYear": 2020,
+     "lastYear": 2023,
+     "current": false,
+     "elementIds": [
+      "6313555"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 125,
+   "name": "Light Orange",
+   "rgb": "F9BA61",
+   "bricklinkId": 32,
+   "legoId": 121,
+   "legoName": "Medium Yellowish Orange",
+   "transparent": false,
+   "finish": "solid",
+   "current": false,
+   "parts": {
+    "3070b": {
+     "firstYear": null,
+     "lastYear": null,
+     "current": false,
+     "elementIds": [
+      "4119697"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 129,
+   "name": "Glitter Trans-Purple",
+   "rgb": "A5A5CB",
+   "bricklinkId": 102,
+   "legoId": 129,
+   "legoName": "Transparent Bright Bluish Violet w. Glitter 2%",
+   "transparent": true,
+   "finish": "glitter",
+   "current": false,
+   "parts": {
+    "98138": {
+     "firstYear": null,
+     "lastYear": null,
+     "current": false,
+     "elementIds": [
+      "6253769"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 135,
+   "name": "Pearl Light Gray",
+   "rgb": "9CA3A8",
+   "bricklinkId": 66,
+   "legoId": 131,
+   "legoName": "Silver",
+   "transparent": false,
+   "finish": "metallic",
+   "current": false,
+   "parts": {
+    "3070b": {
+     "firstYear": 2000,
+     "lastYear": 2000,
+     "current": false,
+     "elementIds": [
+      "4133561"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 143,
+   "name": "Trans-Medium Blue",
+   "rgb": "CFE2F7",
+   "bricklinkId": 74,
+   "legoId": 143,
+   "legoName": "Transparent Fluorescent Blue",
+   "transparent": true,
+   "finish": "transparent",
+   "current": false,
+   "parts": {
+    "3070b": {
+     "firstYear": null,
+     "lastYear": null,
+     "current": false,
+     "elementIds": [
+      "4216325"
+     ]
+    },
+    "98138": {
+     "firstYear": null,
+     "lastYear": null,
+     "current": false,
+     "elementIds": [
+      "4646862"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 158,
+   "name": "Yellowish Green",
+   "rgb": "DFEEA5",
+   "bricklinkId": 158,
+   "legoId": 326,
+   "legoName": "Spring Yellowish Green",
+   "transparent": false,
+   "finish": "solid",
+   "current": true,
+   "parts": {
+    "3070b": {
+     "firstYear": 2020,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6304896"
+     ]
+    },
+    "98138": {
+     "firstYear": 2020,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6284598"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 179,
+   "name": "Flat Silver",
+   "rgb": "898788",
+   "bricklinkId": 95,
+   "legoId": 315,
+   "legoName": "Silver Metallic",
+   "transparent": false,
+   "finish": "metallic",
+   "current": true,
+   "parts": {
+    "98138": {
+     "firstYear": 2012,
+     "lastYear": 2025,
+     "current": true,
+     "elementIds": [
+      "4655241",
+      "6238890"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 182,
+   "name": "Trans-Orange",
+   "rgb": "F08F1C",
+   "bricklinkId": 98,
+   "legoId": 182,
+   "legoName": "Trans Bright Orange",
+   "transparent": true,
+   "finish": "transparent",
+   "current": true,
+   "parts": {
+    "3070b": {
+     "firstYear": 2015,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6109457",
+      "6254252",
+      "6514258"
+     ]
+    },
+    "98138": {
+     "firstYear": 2012,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "4646865",
+      "6274747",
+      "6514197"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 191,
+   "name": "Bright Light Orange",
+   "rgb": "F8BB3D",
+   "bricklinkId": 110,
+   "legoId": 191,
+   "legoName": "Flame Yellowish Orange",
+   "transparent": false,
+   "finish": "solid",
+   "current": true,
+   "parts": {
+    "3070b": {
+     "firstYear": 2013,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6065504"
+     ]
+    },
+    "98138": {
+     "firstYear": 2020,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6322822"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 212,
+   "name": "Bright Light Blue",
+   "rgb": "9FC3E9",
+   "bricklinkId": 105,
+   "legoId": 212,
+   "legoName": "Light Royal Blue",
+   "transparent": false,
+   "finish": "solid",
+   "current": true,
+   "parts": {
+    "3070b": {
+     "firstYear": 2022,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6316569"
+     ]
+    },
+    "98138": {
+     "firstYear": 2020,
+     "lastYear": 2021,
+     "current": false,
+     "elementIds": [
+      "6322823",
+      "6641521"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 226,
+   "name": "Bright Light Yellow",
+   "rgb": "FFF03A",
+   "bricklinkId": 103,
+   "legoId": 226,
+   "legoName": "Cool Yellow",
+   "transparent": false,
+   "finish": "solid",
+   "current": true,
+   "parts": {
+    "3070b": {
+     "firstYear": 2020,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6275877"
+     ]
+    },
+    "98138": {
+     "firstYear": 2021,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6343806"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 272,
+   "name": "Dark Blue",
+   "rgb": "0A3463",
+   "bricklinkId": 63,
+   "legoId": 140,
+   "legoName": "Earth Blue",
+   "transparent": false,
+   "finish": "solid",
+   "current": true,
+   "parts": {
+    "3070b": {
+     "firstYear": 2012,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "4631385",
+      "6554193"
+     ]
+    },
+    "98138": {
+     "firstYear": 2015,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6132810",
+      "6219601",
+      "6284584"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 288,
+   "name": "Dark Green",
+   "rgb": "184632",
+   "bricklinkId": 80,
+   "legoId": 141,
+   "legoName": "Earth Green",
+   "transparent": false,
+   "finish": "solid",
+   "current": true,
+   "parts": {
+    "3070b": {
+     "firstYear": 2013,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6055171",
+      "6618080"
+     ]
+    },
+    "98138": {
+     "firstYear": 2022,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6397157",
+      "6514202"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 297,
+   "name": "Pearl Gold",
+   "rgb": "AA7F2E",
+   "bricklinkId": 115,
+   "legoId": 297,
+   "legoName": "Warm Gold",
+   "transparent": false,
+   "finish": "metallic",
+   "current": true,
+   "parts": {
+    "98138": {
+     "firstYear": 2012,
+     "lastYear": 2025,
+     "current": true,
+     "elementIds": [
+      "4649422",
+      "6238891"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 308,
+   "name": "Dark Brown",
+   "rgb": "352100",
+   "bricklinkId": 120,
+   "legoId": 308,
+   "legoName": "Dark Brown",
+   "transparent": false,
+   "finish": "solid",
+   "current": true,
+   "parts": {
+    "3070b": {
+     "firstYear": 2024,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6516867"
+     ]
+    },
+    "98138": {
+     "firstYear": 2020,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6322813"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 313,
+   "name": "Maersk Blue",
+   "rgb": "3592C3",
+   "bricklinkId": 72,
+   "legoId": 11,
+   "legoName": "Pastel Blue",
+   "transparent": false,
+   "finish": "solid",
+   "current": false,
+   "parts": {
+    "3070b": {
+     "firstYear": 1985,
+     "lastYear": 2004,
+     "current": false,
+     "elementIds": []
+    }
+   }
+  },
+  {
+   "rebrickableId": 320,
+   "name": "Dark Red",
+   "rgb": "720E0F",
+   "bricklinkId": 59,
+   "legoId": 154,
+   "legoName": "New Dark Red",
+   "transparent": false,
+   "finish": "solid",
+   "current": true,
+   "parts": {
+    "3070b": {
+     "firstYear": 2003,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "4187196",
+      "4550169"
+     ]
+    },
+    "98138": {
+     "firstYear": 2013,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6028132",
+      "6284585"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 321,
+   "name": "Dark Azure",
+   "rgb": "078BC9",
+   "bricklinkId": 153,
+   "legoId": 321,
+   "legoName": "Dark Azur",
+   "transparent": false,
+   "finish": "solid",
+   "current": true,
+   "parts": {
+    "3070b": {
+     "firstYear": 2016,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6151658"
+     ]
+    },
+    "98138": {
+     "firstYear": 2021,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6322824"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 322,
+   "name": "Medium Azure",
+   "rgb": "36AEBF",
+   "bricklinkId": 156,
+   "legoId": 322,
+   "legoName": "Medium Azur",
+   "transparent": false,
+   "finish": "solid",
+   "current": true,
+   "parts": {
+    "3070b": {
+     "firstYear": 2014,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "4655243"
+     ]
+    },
+    "98138": {
+     "firstYear": 2020,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6322819"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 323,
+   "name": "Light Aqua",
+   "rgb": "ADC3C0",
+   "bricklinkId": 152,
+   "legoId": 323,
+   "legoName": "Aqua",
+   "transparent": false,
+   "finish": "solid",
+   "current": true,
+   "parts": {
+    "3070b": {
+     "firstYear": 2019,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6251846"
+     ]
+    },
+    "98138": {
+     "firstYear": 2020,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6322818",
+      "6398079"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 326,
+   "name": "Olive Green",
+   "rgb": "9B9A5A",
+   "bricklinkId": 155,
+   "legoId": 330,
+   "legoName": "Olive Green",
+   "transparent": false,
+   "finish": "solid",
+   "current": true,
+   "parts": {
+    "3070b": {
+     "firstYear": 2025,
+     "lastYear": 2025,
+     "current": true,
+     "elementIds": [
+      "6566042"
+     ]
+    },
+    "98138": {
+     "firstYear": 2014,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6047015",
+      "6284595"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 378,
+   "name": "Sand Green",
+   "rgb": "A0BCAC",
+   "bricklinkId": 48,
+   "legoId": 151,
+   "legoName": "Sand Green",
+   "transparent": false,
+   "finish": "solid",
+   "current": true,
+   "parts": {
+    "3070b": {
+     "firstYear": 2000,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "4155202",
+      "6223913"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 379,
+   "name": "Sand Blue",
+   "rgb": "6074A1",
+   "bricklinkId": 55,
+   "legoId": 135,
+   "legoName": "Sand Blue",
+   "transparent": false,
+   "finish": "solid",
+   "current": true,
+   "parts": {
+    "3070b": {
+     "firstYear": 2002,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "4173698",
+      "6138232"
+     ]
+    },
+    "98138": {
+     "firstYear": 2020,
+     "lastYear": 2025,
+     "current": true,
+     "elementIds": [
+      "6322842"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 462,
+   "name": "Medium Orange",
+   "rgb": "FFA70B",
+   "bricklinkId": 31,
+   "legoId": 105,
+   "legoName": "Bright Yellowish Orange",
+   "transparent": false,
+   "finish": "solid",
+   "current": false,
+   "parts": {
+    "3070b": {
+     "firstYear": null,
+     "lastYear": null,
+     "current": false,
+     "elementIds": [
+      "4130369"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 484,
+   "name": "Dark Orange",
+   "rgb": "A95500",
+   "bricklinkId": 68,
+   "legoId": 38,
+   "legoName": "Dark Orange",
+   "transparent": false,
+   "finish": "solid",
+   "current": true,
+   "parts": {
+    "3070b": {
+     "firstYear": 2016,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6143431"
+     ]
+    },
+    "98138": {
+     "firstYear": 2020,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6322840"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 1000,
+   "name": "Glow in Dark White",
+   "rgb": "D9D9D9",
+   "bricklinkId": 159,
+   "legoId": 329,
+   "legoName": "White Glow",
+   "transparent": false,
+   "finish": "glow",
+   "current": true,
+   "parts": {
+    "98138": {
+     "firstYear": 2014,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6009088",
+      "6238047",
+      "6284592"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 1003,
+   "name": "Glitter Trans-Light Blue",
+   "rgb": "68BCC5",
+   "bricklinkId": 162,
+   "legoId": 302,
+   "legoName": "Transparent Light Blue with Glitter 2%",
+   "transparent": true,
+   "finish": "glitter",
+   "current": false,
+   "parts": {
+    "98138": {
+     "firstYear": 2020,
+     "lastYear": 2020,
+     "current": false,
+     "elementIds": [
+      "6299918"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 1050,
+   "name": "Coral",
+   "rgb": "FF698F",
+   "bricklinkId": 220,
+   "legoId": 353,
+   "legoName": "Vibrant Coral",
+   "transparent": false,
+   "finish": "solid",
+   "current": true,
+   "parts": {
+    "3070b": {
+     "firstYear": 2020,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6275876"
+     ]
+    },
+    "98138": {
+     "firstYear": 2020,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6311436"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 1051,
+   "name": "Pastel Blue",
+   "rgb": "5AC4DA",
+   "bricklinkId": null,
+   "legoId": null,
+   "legoName": null,
+   "transparent": false,
+   "finish": "solid",
+   "current": false,
+   "parts": {
+    "3070b": {
+     "firstYear": 2005,
+     "lastYear": 2011,
+     "current": false,
+     "elementIds": [
+      "307011",
+      "4250619",
+      "4585684"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 1053,
+   "name": "Opal Trans-Light Blue",
+   "rgb": "68BCC5",
+   "bricklinkId": null,
+   "legoId": 362,
+   "legoName": "Transparent Blue Opal",
+   "transparent": true,
+   "finish": "opal",
+   "current": true,
+   "parts": {
+    "98138": {
+     "firstYear": 2020,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6299900",
+      "6514199"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 1055,
+   "name": "Opal Trans-Clear",
+   "rgb": "FCFCFC",
+   "bricklinkId": null,
+   "legoId": 360,
+   "legoName": "Transparent Clear Opal",
+   "transparent": true,
+   "finish": "opal",
+   "current": false,
+   "parts": {
+    "98138": {
+     "firstYear": 2020,
+     "lastYear": 2023,
+     "current": false,
+     "elementIds": [
+      "6302964",
+      "6514200"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 1059,
+   "name": "Opal Trans-Purple",
+   "rgb": "8320B7",
+   "bricklinkId": null,
+   "legoId": 365,
+   "legoName": "Transparent Violet Opal",
+   "transparent": true,
+   "finish": "opal",
+   "current": true,
+   "parts": {
+    "98138": {
+     "firstYear": 2026,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6584795"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 1060,
+   "name": "Opal Trans-Bright Green",
+   "rgb": "84B68D",
+   "bricklinkId": null,
+   "legoId": 367,
+   "legoName": "Transparent Green Opal",
+   "transparent": true,
+   "finish": "opal",
+   "current": true,
+   "parts": {
+    "98138": {
+     "firstYear": 2022,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6399257",
+      "6514203"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 1061,
+   "name": "Opal Trans-Dark Blue",
+   "rgb": "0020A0",
+   "bricklinkId": null,
+   "legoId": 366,
+   "legoName": "Transparent Blue Opal",
+   "transparent": true,
+   "finish": "opal",
+   "current": false,
+   "parts": {
+    "98138": {
+     "firstYear": 2022,
+     "lastYear": 2022,
+     "current": false,
+     "elementIds": [
+      "6393533",
+      "6514206"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 1062,
+   "name": "Vibrant Yellow",
+   "rgb": "EBD800",
+   "bricklinkId": null,
+   "legoId": null,
+   "legoName": null,
+   "transparent": false,
+   "finish": "solid",
+   "current": true,
+   "parts": {
+    "3070b": {
+     "firstYear": 2022,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6376232"
+     ]
+    },
+    "98138": {
+     "firstYear": 2022,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6376825"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 1089,
+   "name": "Warm Tan",
+   "rgb": "CCA373",
+   "bricklinkId": null,
+   "legoId": null,
+   "legoName": null,
+   "transparent": false,
+   "finish": "solid",
+   "current": true,
+   "parts": {
+    "3070b": {
+     "firstYear": 2026,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6630045"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 1091,
+   "name": "Warm Yellowish Orange",
+   "rgb": "FFCB78",
+   "bricklinkId": null,
+   "legoId": 225,
+   "legoName": "Warm Yellowish Orange",
+   "transparent": false,
+   "finish": "solid",
+   "current": false,
+   "parts": {
+    "3070b": {
+     "firstYear": null,
+     "lastYear": null,
+     "current": false,
+     "elementIds": [
+      "4243883"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 1095,
+   "name": "Trans-Black",
+   "rgb": "635F52",
+   "bricklinkId": null,
+   "legoId": 375,
+   "legoName": "Transparent Black",
+   "transparent": true,
+   "finish": "transparent",
+   "current": true,
+   "parts": {
+    "98138": {
+     "firstYear": 2024,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6446337",
+      "6514204"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 1136,
+   "name": "Reddish Orange",
+   "rgb": "CA4C0B",
+   "bricklinkId": null,
+   "legoId": 402,
+   "legoName": "Reddish Orange",
+   "transparent": false,
+   "finish": "solid",
+   "current": true,
+   "parts": {
+    "3070b": {
+     "firstYear": 2024,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6475042"
+     ]
+    },
+    "98138": {
+     "firstYear": 2026,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6618299"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 1146,
+   "name": "Warm Pink",
+   "rgb": "F6B7BF",
+   "bricklinkId": null,
+   "legoId": 430,
+   "legoName": "Warm Pink",
+   "transparent": false,
+   "finish": "solid",
+   "current": true,
+   "parts": {
+    "3070b": {
+     "firstYear": 2026,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6584825"
+     ]
+    }
+   }
+  },
+  {
+   "rebrickableId": 1147,
+   "name": "Blue Violet",
+   "rgb": "A3A9FF",
+   "bricklinkId": null,
+   "legoId": 195,
+   "legoName": "Medium Royal Blue",
+   "transparent": false,
+   "finish": "solid",
+   "current": true,
+   "parts": {
+    "3070b": {
+     "firstYear": 2026,
+     "lastYear": 2026,
+     "current": true,
+     "elementIds": [
+      "6609798"
+     ]
+    }
+   }
+  }
+ ]
+}
