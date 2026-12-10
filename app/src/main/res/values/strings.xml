@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BrickLine</string>
+
+    <!-- Tabs -->
+    <string name="tab_brickifier">Brickifier</string>
+    <string name="tab_cutliner">Cutliner</string>
+
+    <!-- Common actions -->
+    <string name="action_cancel">Abbrechen</string>
+    <string name="action_apply">Übernehmen</string>
+    <string name="action_close">Schließen</string>
+    <string name="action_ok">OK</string>
+    <string name="action_save">Speichern</string>
+    <string name="action_share">Teilen</string>
+    <string name="action_export">Exportieren</string>
+    <string name="action_crop">Zuschneiden</string>
+    <string name="action_new_image">Neues Bild</string>
+    <string name="action_more">Mehr</string>
+    <string name="crop_reset">Zurücksetzen</string>
+    <string name="crop_free">Frei</string>
+    <string name="crop_grid">Raster %1$d:%2$d</string>
+
+    <!-- Image source -->
+    <string name="source_gallery">Foto wählen</string>
+    <string name="source_camera">Kamera</string>
+    <string name="camera_flip">Kamera wechseln</string>
+    <string name="camera_permission_title">Kein Kamerazugriff</string>
+    <string name="camera_permission_message">Erlaube den Kamerazugriff in den Systemeinstellungen oder wähle ein vorhandenes Foto.</string>
+    <string name="error_camera">Foto konnte nicht aufgenommen werden.</string>
+    <string name="error_image_load">Das Bild konnte nicht geladen werden.</string>
+    <string name="loading">Wird berechnet …</string>
+
+    <!-- Brickifier -->
+    <string name="brick_empty_title">Foto zu Mosaik</string>
+    <string name="brick_empty_message">Wähle ein Foto oder nimm eines auf. Es wird zu einem Mosaik aus 1×1-Teilen.</string>
+    <string name="brick_sheet_title">Mosaik</string>
+    <string name="brick_summary">%1$d × %2$d Noppen · %3$s × %4$s cm · %5$s Teile</string>
+    <string name="brick_plate_size">Grundplatte</string>
+    <string name="brick_plate_free">Frei</string>
+    <string name="brick_plates_x">Platten Breite</string>
+    <string name="brick_plates_y">Platten Höhe</string>
+    <string name="brick_width">Breite (Noppen)</string>
+    <string name="brick_height">Höhe (Noppen)</string>
+    <string name="brick_part_type">Teil</string>
+    <string name="part_tile">Tile 1×1</string>
+    <string name="part_round">Round 1×1</string>
+    <string name="brick_max_colors">Max. Farben</string>
+    <string name="brick_max_colors_all">alle</string>
+    <string name="brick_palette">Palette</string>
+    <string name="brick_palette_count">%1$d von %2$d Farben aktiv</string>
+    <string name="brick_dither">Dithering</string>
+    <string name="brick_dither_desc">Floyd-Steinberg, für weiche Verläufe</string>
+    <string name="brick_brightness">Helligkeit</string>
+    <string name="brick_contrast">Kontrast</string>
+    <string name="brick_saturation">Sättigung</string>
+    <string name="brick_adjustments">Bildregler</string>
+    <string name="brick_parts_list">Stückliste</string>
+
+    <!-- Palette sheet -->
+    <string name="palette_title">Farbpalette</string>
+    <string name="palette_filter_current">Nur aktuell lieferbare</string>
+    <string name="palette_filter_all">Inkl. ausgelaufen</string>
+    <string name="palette_select_all">Alle</string>
+    <string name="palette_select_none">Keine</string>
+    <string name="palette_select_solid">Nur deckende</string>
+    <string name="palette_hint">RGB-Werte sind Näherungen – echte Teile können abweichen.</string>
+    <string name="palette_discontinued">ausgelaufen</string>
+    <string name="palette_too_few">Mindestens eine Farbe muss aktiv sein.</string>
+
+    <!-- Parts list -->
+    <string name="parts_title">Stückliste</string>
+    <string name="parts_col_color">Farbe</string>
+    <string name="parts_col_code">Kürzel</string>
+    <string name="parts_col_bl">BL</string>
+    <string name="parts_col_rb">RB</string>
+    <string name="parts_col_count">Anzahl</string>
+    <string name="parts_total">Gesamt: %1$s Teile in %2$d Farben</string>
+
+    <!-- Brickifier export -->
+    <string name="export_title">Export</string>
+    <string name="export_png">PNG-Vorschau</string>
+    <string name="export_png_hires">PNG mit Teiledarstellung (hoch aufgelöst)</string>
+    <string name="export_csv">Stückliste (CSV)</string>
+    <string name="export_pdf">Bauplan (PDF)</string>
+    <string name="export_svg">SVG-Umrisse</string>
+    <string name="export_done">Gespeichert.</string>
+    <string name="export_failed">Export fehlgeschlagen.</string>
+    <string name="export_busy">Export wird erstellt …</string>
+
+    <!-- PDF -->
+    <string name="pdf_title">Bauplan</string>
+    <string name="pdf_size">%1$d × %2$d Noppen · %3$s × %4$s cm</string>
+    <string name="pdf_plates">%1$d × %2$d Grundplatten à %3$d × %3$d Noppen</string>
+    <string name="pdf_parts">%1$s Teile · %2$s · %3$d Farben</string>
+    <string name="pdf_legend">Farblegende</string>
+    <string name="pdf_plate">Platte %1$s (Spalte %2$d, Reihe %3$d)</string>
+    <string name="pdf_plate_range">Noppen %1$d–%2$d (horizontal) × %3$d–%4$d (vertikal)</string>
+    <string name="pdf_page">Seite %1$d / %2$d</string>
+    <string name="pdf_rgb_note">Farbwerte am Bildschirm/Druck sind Näherungen.</string>
+
+    <!-- Cutliner -->
+    <string name="cut_empty_title">Foto zu Umrissen</string>
+    <string name="cut_empty_message">Wähle ein Foto mit klaren Kontrasten. Daraus entstehen Schnittlinien als SVG für Plotter und Laser.</string>
+    <string name="cut_sheet_title">Umrisse</string>
+    <string name="cut_summary">%1$d Konturen</string>
+    <string name="cut_view_original">Original</string>
+    <string name="cut_view_mono">Monochrom</string>
+    <string name="cut_view_contours">Konturen</string>
+    <string name="cut_threshold">Schwellwert</string>
+    <string name="cut_threshold_auto">Auto (Otsu)</string>
+    <string name="cut_invert">Invertieren</string>
+    <string name="cut_epsilon">Vereinfachung</string>
+    <string name="cut_smoothing">Glättung</string>
+    <string name="cut_min_area">Mindestgröße</string>
+    <string name="cut_lines_arcs">Linien &amp; Bögen</string>
+    <string name="cut_lines_arcs_desc">Ersetzt Konturen durch ideale Geraden und Kreisbögen</string>
+    <string name="cut_tool_select">Auswählen</string>
+    <string name="cut_tool_lasso">Lasso</string>
+    <string name="cut_tool_scale">Maßstab</string>
+    <string name="cut_delete">Löschen</string>
+    <string name="cut_deselect">Auswahl aufheben</string>
+    <string name="cut_selected">%1$d ausgewählt</string>
+    <string name="cut_deleted">%1$d Konturen gelöscht</string>
+    <string name="cut_scale_title">Referenzlänge</string>
+    <string name="cut_scale_hint">Tippe zwei Punkte mit bekanntem Abstand an.</string>
+    <string name="cut_scale_second">Tippe den zweiten Punkt an.</string>
+    <string name="cut_scale_input">Echte Länge zwischen den Punkten</string>
+    <string name="cut_scale_set">Maßstab: %1$s mm/px · Bild %2$s × %3$s mm</string>
+    <string name="cut_scale_none">Kein Maßstab gesetzt</string>
+    <string name="cut_scale_invalid">Bitte eine Länge größer 0 eingeben.</string>
+    <string name="cut_svg_px_hint">Kein Maßstab gesetzt – die SVG wird in Pixeln exportiert.</string>
+    <string name="cut_no_contours">Keine Konturen gefunden. Passe Schwellwert oder Mindestgröße an.</string>
+    <string name="cut_opencv_failed">Bildverarbeitung konnte nicht gestartet werden.</string>
+</resources>
